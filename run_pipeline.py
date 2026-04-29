@@ -2,26 +2,7 @@ import os
 import shutil
 
 # =========================
-# PATHS (RELATIVE ONLY)
-# =========================
-BASE = "data"
-REF  = os.path.join(BASE, "reference")
-
-paths = {
-    "alpha": os.path.join(BASE, "site_alpha_patients.csv"),
-    "beta": os.path.join(BASE, "site_beta_patients.json"),
-    "labs": os.path.join(BASE, "site_gamma_lab_results.parquet"),
-    "diagnoses": os.path.join(BASE, "diagnoses_icd10.csv"),
-    "medications": os.path.join(BASE, "medications_log.json"),
-    "variants": os.path.join(BASE, "genomics_variants.parquet"),
-    "icd": os.path.join(REF, "icd10_chapters.csv"),
-    "gene_ref": os.path.join(REF, "gene_reference.json"),
-    "lab_ranges": os.path.join(REF, "lab_test_ranges.json"),
-    "notes": os.path.join(BASE, "clinical_notes_metadata.csv"),
-}
-
-# =========================
-# IMPORTS
+# IMPORTS (ALL AT TOP - FIXES RUFF)
 # =========================
 from pipeline.ingestion.main import load_all_data
 
@@ -48,6 +29,26 @@ from pipeline.visualization.generate_plots import generate_plots
 
 
 # =========================
+# PATHS (RELATIVE ONLY)
+# =========================
+BASE = "data"
+REF = os.path.join(BASE, "reference")
+
+paths = {
+    "alpha": os.path.join(BASE, "site_alpha_patients.csv"),
+    "beta": os.path.join(BASE, "site_beta_patients.json"),
+    "labs": os.path.join(BASE, "site_gamma_lab_results.parquet"),
+    "diagnoses": os.path.join(BASE, "diagnoses_icd10.csv"),
+    "medications": os.path.join(BASE, "medications_log.json"),
+    "variants": os.path.join(BASE, "genomics_variants.parquet"),
+    "icd": os.path.join(REF, "icd10_chapters.csv"),
+    "gene_ref": os.path.join(REF, "gene_reference.json"),
+    "lab_ranges": os.path.join(REF, "lab_test_ranges.json"),
+    "notes": os.path.join(BASE, "clinical_notes_metadata.csv"),
+}
+
+
+# =========================
 # PIPELINE
 # =========================
 def run():
@@ -71,16 +72,16 @@ def run():
     # SAVE RAW DATA
     # =========================
     print("\n========== SAVING RAW DATA ==========")
-    for key, path in paths.items():
+    for path in paths.values():
         if os.path.exists(path):
             shutil.copy(path, f"datalake/raw/{os.path.basename(path)}")
 
     # SAFE unpack
     alpha = data.get("patients_alpha") or data.get("alpha")
-    beta  = data.get("patients_beta") or data.get("beta")
+    beta = data.get("patients_beta") or data.get("beta")
 
     labs = data["labs"]
-    dx   = data["diagnoses"]
+    dx = data["diagnoses"]
     meds = data["medications"]
     variants = data["variants"]
 
@@ -94,15 +95,21 @@ def run():
     print("\n========== CLEANING ==========")
 
     patients, stats = clean_patients(alpha, beta)
-    quality_report["patients"] = log_stats("patients", stats["rows_in"], stats["rows_out"], stats["issues_found"])
+    quality_report["patients"] = log_stats(
+        "patients", stats["rows_in"], stats["rows_out"], stats["issues_found"]
+    )
 
     labs_in = len(labs)
     labs, stats = clean_labs(labs)
-    quality_report["labs"] = log_stats("labs", labs_in, stats["rows_out"], stats["issues_found"])
+    quality_report["labs"] = log_stats(
+        "labs", labs_in, stats["rows_out"], stats["issues_found"]
+    )
 
     dx_in = len(dx)
     dx, stats = clean_diagnoses(dx)
-    quality_report["diagnoses"] = log_stats("diagnoses", dx_in, stats["rows_out"], stats["issues_found"])
+    quality_report["diagnoses"] = log_stats(
+        "diagnoses", dx_in, stats["rows_out"], stats["issues_found"]
+    )
 
     meds = clean_medications(meds)
     variants = clean_variants(variants)
@@ -130,7 +137,7 @@ def run():
     labs.to_parquet(
         "datalake/refined/labs_partitioned",
         partition_cols=["year"],
-        index=False
+        index=False,
     )
 
     # =========================
@@ -154,7 +161,9 @@ def run():
     # FINAL FIX
     # =========================
     combined = combined[
-        ~combined[['lab_result_id','diagnosis_id','medication_id','variant_id']]
+        ~combined[
+            ["lab_result_id", "diagnosis_id", "medication_id", "variant_id"]
+        ]
         .isna()
         .all(axis=1)
     ]
