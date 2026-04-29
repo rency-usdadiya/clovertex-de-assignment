@@ -1,0 +1,19 @@
+{
+  "file": "datalake/refined/patients.parquet",
+  "rows": 650,
+  "columns": [
+    "patient_id",
+    "first_name",
+    "last_name",
+    "date_of_birth",
+    "sex",
+    "blood_group",
+    "admission_dt",
+    "discharge_dt",
+    "contact_phone",
+    "contact_email",
+    "site"
+  ],
+  "timestamp": "2026-04-29T08:24:39.001871",
+  "checksum": "971afcd6b05ea2becdf5d5eb4b00f4946836f2d7624802b341f5669e8a8bbea2"
+}

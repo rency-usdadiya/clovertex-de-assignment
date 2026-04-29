@@ -16,7 +16,6 @@ def generate_plots():
     final = pd.read_parquet(f"{base}/final_dataset.parquet")
     patients = pd.read_parquet(f"{base}/patient_master.parquet")
     diagnosis_freq = pd.read_parquet(f"{base}/diagnosis_frequency.parquet")
-    variant_hotspots = pd.read_parquet(f"{base}/variant_hotspots.parquet")
     high_risk = pd.read_parquet(f"{base}/high_risk_patients.parquet")
 
     # =========================
@@ -121,5 +120,5 @@ def generate_plots():
 
         plt.savefig(f"{plot_dir}/data_quality.png")
         plt.close()
-    except:
+    except Exception:
         pass

@@ -30,7 +30,6 @@ def clean_gene_reference(df):
 # -----------------------------------------
 # LAB RANGES (STRUCTURE FIX)
 # -----------------------------------------
-import pandas as pd
 
 
 def clean_lab_ranges(df: pd.DataFrame) -> pd.DataFrame:

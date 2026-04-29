@@ -1,0 +1,16 @@
+{
+  "file": "datalake/refined/labs.parquet",
+  "rows": 1963,
+  "columns": [
+    "lab_result_id",
+    "patient_id",
+    "test_name",
+    "value",
+    "test_unit",
+    "collection_date",
+    "ordering_physician",
+    "site_name"
+  ],
+  "timestamp": "2026-04-29T08:24:38.975057",
+  "checksum": "cc8942f41faeae786f30ce3363da94197ce9804ce43b6a52b8071942b4b05bde"
+}
