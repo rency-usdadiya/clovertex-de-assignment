@@ -1,0 +1,35 @@
+{
+  "patients": {
+    "dataset": "patients",
+    "rows_in": 680,
+    "rows_out": 650,
+    "issues_found": {
+      "duplicates_removed": 30,
+      "essential_nulls_removed": 0,
+      "invalid_timeline_removed": 0
+    },
+    "processing_timestamp": "2026-04-29T07:21:53.786910"
+  },
+  "labs": {
+    "dataset": "labs",
+    "rows_in": 2026,
+    "rows_out": 1963,
+    "issues_found": {
+      "duplicate_ids_fixed": 4,
+      "negative_values_removed": 46,
+      "placeholder_removed": 17,
+      "critical_nulls_removed": 0,
+      "invalid_dates_removed": 0
+    },
+    "processing_timestamp": "2026-04-29T07:21:53.796188"
+  },
+  "diagnoses": {
+    "dataset": "diagnoses",
+    "rows_in": 1638,
+    "rows_out": 1638,
+    "issues_found": {
+      "invalid_dates_remaining": 0
+    },
+    "processing_timestamp": "2026-04-29T07:21:53.820043"
+  }
+}

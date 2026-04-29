@@ -1,0 +1,16 @@
+version: "3.9"
+
+services:
+  pipeline:
+    build: .
+    container_name: clovertex_pipeline
+
+    volumes:
+      - ./datalake:/app/datalake
+
+    environment:
+      - PYTHONUNBUFFERED=1   # ensures logs print properly
+
+    command: python run_pipeline.py
+
+    restart: "no"
